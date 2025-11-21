@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестовая страница • Merfy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #FFFFFF;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            color: #000000;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .logo-small {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            color: #71C0FF;
+        }
+
+        .main-title {
+            font-size: clamp(48px, 12vw, 120px);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 60px;
+            letter-spacing: -2px;
+        }
+
+        .main-title .percentage {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .main-title .brand {
+            display: block;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin-bottom: 80px;
+        }
+
+        .nav-item {
+            font-size: 18px;
+            font-weight: 300;
+            color: #71C0FF;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            color: #000000;
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #71C0FF;
+            transition: width 0.3s ease;
+        }
+
+        .nav-item:hover::after {
+            width: 100%;
+        }
+
+        .status-section {
+            margin: 60px 0;
+            padding: 40px;
+            border: 1px solid #71C0FF;
+            background: #FFFFFF;
+        }
+
+        .status-title {
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #71C0FF;
+            margin-bottom: 24px;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .status-item {
+            text-align: center;
+        }
+
+        .status-label {
+            font-size: 13px;
+            color: #71C0FF;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .status-value {
+            font-size: 16px;
+            font-weight: 400;
+            color: #000000;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #71C0FF;
+            border-radius: 50%;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: #71C0FF;
+            margin: 60px auto;
+        }
+
+        .info-text {
+            font-size: 16px;
+            font-weight: 300;
+            color: #71C0FF;
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+
+        .footer {
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid #71C0FF;
+            font-size: 13px;
+            color: #71C0FF;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 640px) {
+            .nav {
+                gap: 40px;
+            }
+
+            .nav-item {
+                font-size: 16px;
+            }
+
+            .status-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="logo-small">m</div>
+
+        <h1 class="main-title">
+            <!-- <span class="percentage">90%</span> -->
+            <span class="brand">merfy</span>
+        </h1>
+
+        <nav class="nav">
+            <a href="#" class="nav-item">Design Systems</a>
+            <a href="#" class="nav-item">Platform</a>
+            <a href="#" class="nav-item">Constructor</a>
+        </nav>
+
+        <!-- <div class="divider"></div> -->
+
+        <!-- <div class="status-section">
+            <div class="status-title">Статус подключения</div>
+
+            <div class="status-grid">
+                <div class="status-item">
+                    <div class="status-label">Поддомен</div>
+                    <div class="status-value">k3n9xma2pqr4</div>
+                </div>
+
+                <div class="status-item">
+                    <div class="status-label">DNS</div>
+                    <div class="status-value">
+                        Настроен
+                        <span class="status-indicator"></span>
+                    </div>
+                </div>
+
+                <div class="status-item">
+                    <div class="status-label">SSL</div>
+                    <div class="status-value">
+                        Активен
+                        <span class="status-indicator"></span>
+                    </div>
+                </div>
+
+                <div class="status-item">
+                    <div class="status-label">Store ID</div>
+                    <div class="status-value">12345</div>
+                </div>
+            </div>
+        </div> -->
+
+        <div class="divider"></div>
+
+        <p class="info-text">
+            Тестовая страница для проверки корректности подключения<br>
+            сгенерированного домена третьего уровня
+        </p>
+
+        <div class="footer">
+            Merfy Platform © 2025
+        </div>
+    </div>
+</body>
+
+</html>
